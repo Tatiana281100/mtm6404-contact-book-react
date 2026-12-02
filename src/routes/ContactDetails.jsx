@@ -20,10 +20,8 @@ function ContactDetails() {
             .then((document) => {
                 if (document.exists()) {
                     setContact({
-                        id: document.id,
-                        firstName: document.data().firstName,
-                        lastName: document.data().lastName,
-                        email: document.data().email
+                        ...document.data(),
+                        id: document.id
                     })
                 } else {
                     setContact(null)
@@ -71,33 +69,125 @@ function ContactDetails() {
             )}
 
             {!loading && contact && (
-                <article className="contact-profile">
+                <article className={'contact-profile color-' + (contact.color || 'cream')}>
+
                     <span className="profile-label">
                         A little page about you
                     </span>
 
-                    <div className="profile-avatar">
-                        {contact.firstName[0]}{contact.lastName[0]}
+                    {contact.favorite && (
+                        <div className="profile-favorite">
+                            ★ Favorite Contact
+                        </div>
+                    )}
+
+                    <div className="profile-polaroid">
+                        <div className="profile-avatar">
+                            {contact.avatar ? (
+                                <img
+                                    src={'/images/' + contact.avatar}
+                                    alt={contact.firstName + ' ' + contact.lastName}
+                                    className="avatar-image"
+                                    width="180"
+                                    height="180"
+                                />
+                            ) : (
+                                <div className="profile-initials">
+                                    {contact.firstName[0]}
+                                    {contact.lastName[0]}
+                                </div>
+                            )}
+                        </div>
+
+                        <h2>
+                            {contact.firstName} {contact.lastName}
+                        </h2>
+
+                        {contact.nickname && (
+                            <p className="profile-nickname">
+                                "{contact.nickname}"
+                            </p>
+                        )}
+
+                        <span className="profile-category">
+                            {contact.category || 'Other'}
+                        </span>
                     </div>
 
-                    <h2>
-                        {contact.firstName} {contact.lastName}
-                    </h2>
-
                     <div className="profile-information">
+                        <h3>The little basics</h3>
+
                         <div className="profile-field">
-                            <h3>First Name</h3>
+                            <h4>First Name</h4>
                             <p>{contact.firstName}</p>
                         </div>
 
                         <div className="profile-field">
-                            <h3>Last Name</h3>
+                            <h4>Last Name</h4>
                             <p>{contact.lastName}</p>
                         </div>
 
                         <div className="profile-field">
-                            <h3>Email Address</h3>
+                            <h4>Nickname</h4>
+                            <p>{contact.nickname || 'Not added yet'}</p>
+                        </div>
+                    </div>
+
+                    <div className="profile-information">
+                        <h3>Let's stay connected</h3>
+
+                        <div className="profile-field">
+                            <h4>Email Address</h4>
                             <p>{contact.email}</p>
+                        </div>
+
+                        <div className="profile-field">
+                            <h4>Phone Number</h4>
+                            <p>{contact.phone || 'Not added yet'}</p>
+                        </div>
+                    </div>
+
+                    <div className="profile-memories">
+                        <h3>Little things to remember</h3>
+
+                        <div className="birthday-card">
+                            <span className="birthday-icon">
+                                ♡
+                            </span>
+
+                            <h4>Birthday</h4>
+
+                            <p>
+                                {contact.birthday || 'Not added yet'}
+                            </p>
+                        </div>
+
+                        <div className="profile-notes">
+                            <h4>Personal Notes</h4>
+
+                            <p>
+                                {contact.notes || 'A little space for future memories'}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div className="profile-personalization">
+                        <h3>Made just for you</h3>
+
+                        <div className="profile-field">
+                            <h4>Card Color</h4>
+
+                            <span className={'color-preview color-' + (contact.color || 'cream')}>
+                                {contact.color || 'cream'}
+                            </span>
+                        </div>
+
+                        <div className="profile-field">
+                            <h4>Favorite Contact</h4>
+
+                            <p>
+                                {contact.favorite ? '★ Yes' : '☆ No'}
+                            </p>
                         </div>
                     </div>
 

@@ -1,41 +1,1930 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+/* Notebook cover and squared paper */
+
+.notebook {
+    position: relative;
+    max-width: 1440px;
+    min-height: calc(100vh - 56px);
+    margin: 0 auto;
+    padding: 36px 42px 24px;
+    border: 16px solid #805d45;
+    border-radius: 12px;
+    background-color: var(--paper);
+    background-image: linear-gradient(#a9937621 1px, transparent 1px), linear-gradient(90deg, #a9937621 1px, transparent 1px);
+    background-size: 23px 23px;
+    box-shadow: 0 0 0 2px #62452f, inset 0 0 0 4px #b38a634d, 0 12px 32px #62452f40;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.notebook-header {
+    position: relative;
+    width: fit-content;
+    max-width: 85%;
+    margin: 10px auto 48px;
+    padding: 28px 44px 24px;
+    text-align: center;
+    background: #fffdf5;
+    border: 1px solid #d9c6aa;
+    box-shadow: var(--shadow);
+    transform: rotate(-1deg);
 }
 
-@keyframes logo-spin {
-  from {
+.notebook-header::before {
+    content: '';
+    position: absolute;
+    top: -13px;
+    left: 36%;
+    width: 28%;
+    height: 25px;
+    background: repeating-linear-gradient(45deg, #dca1b5c9 0 7px, #f3c4d1c9 7px 14px);
+    transform: rotate(5deg);
+}
+
+.notebook-header::after {
+    content: '♥';
+    position: absolute;
+    right: -23px;
+    bottom: -18px;
+    font-size: 49px;
+    line-height: 1;
+    color: #d982a1;
+    -webkit-text-stroke: 3px #fffdf8;
+    filter: drop-shadow(2px 3px 0 #79533925);
+    transform: rotate(15deg);
+    pointer-events: none;
+}
+
+.notebook-header h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    letter-spacing: -0.04em;
+    background: linear-gradient(transparent 65%, #f4d994 65%, #f4d994 91%, transparent 91%);
+}
+
+.notebook-header p {
+    margin-top: 12px;
+    font-family: var(--handwriting);
+    color: var(--muted);
+    font-size: clamp(.8rem, 1.7vw, 1.1rem);
+}
+
+.notebook-content {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.notebook-footer {
+    margin-top: 35px;
+    padding: 24px 10px 8px;
+    border-top: 1px dashed #b89a7e;
+    text-align: center;
+    color: var(--muted);
+    font-family: var(--handwriting);
+    font-size: .85rem;
+}
+
+.notebook-footer::before {
+    content: '✿  ♡  ✦';
+    display: block;
+    margin-bottom: 8px;
+    color: #a45e7c;
+    font-size: 1.5rem;
+}
+
+/* Common controls and paper labels */
+button, .add-contact-button, .edit-contact-button, .cancel-button, .back-link, .view-contact-link, .quick-edit-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px 15px;
+    border: 1px solid #b7a38b;
+    border-radius: 5px;
+    background: #fffcf4;
+    font-weight: 700;
+    font-size: .88rem;
+    line-height: 1.35;
+    box-shadow: 1px 2px 0 #82604820;
+    transition: background .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+
+button:not(:disabled):hover, .add-contact-button:hover, .edit-contact-button:hover, .cancel-button:hover, .back-link:hover, .view-contact-link:hover, .quick-edit-link:hover {
+    background: #f7e1b3;
+    transform: translateY(-2px);
+    box-shadow: 2px 4px 0 #82604824;
+}
+
+input, select, textarea {
+    min-width: 0;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #baa78f;
+    border-radius: 4px;
+    background: #fffdf8;
+    line-height: 1.4;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #8c7666;
+    opacity: 1;
+}
+
+label, .view-section > span {
+    font-size: .88rem;
+    font-weight: 700;
+}
+
+button.active, .category-tab.active {
+    background: #805d45;
+    border-color: #805d45;
+    color: #fffdf8;
+}
+
+button.active:not(:disabled):hover {
+    background: #694a36;
+}
+
+.section-label, .form-label, .profile-label {
+    display: inline-block;
+    width: fit-content;
+    padding: 5px 12px;
+    background: #f3d5ad;
+    color: #694a39;
+    font-family: var(--handwriting);
+    font-size: .85rem;
+    transform: rotate(-2deg);
+}
+
+.add-contact-button, .edit-contact-button, .contact-form button[type='submit'] {
+    background: #d2e1b7;
+    border-color: #8b9e70;
+    color: #37482d;
+}
+
+.add-contact-button:hover, .edit-contact-button:hover, .contact-form button[type='submit']:not(:disabled):hover {
+    background: #bfd39e;
+}
+
+.back-link {
+    margin-bottom: 24px;
+    background: #fffaf0;
+}
+
+.back-link::before {
+    content: '←';
+    font-size: 1.1rem;
+}
+
+/* Contact dashboard */
+.contacts-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px 20px;
+    margin-bottom: 30px;
+}
+
+.contacts-heading .section-label, .contacts-heading h2, .contacts-heading p {
+    grid-column: 1;
+}
+
+.contacts-heading h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.contacts-heading p {
+    color: var(--muted);
+    font-family: var(--handwriting);
+}
+
+.contacts-heading .add-contact-button {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    padding: 15px 22px;
+    transform: rotate(2deg);
+}
+
+.notebook-statistics {
+    margin-bottom: 26px;
+}
+
+.notebook-statistics h3, .category-section h3 {
+    width: fit-content;
+    margin-bottom: 14px;
+    font-size: 1.35rem;
+    background: linear-gradient(transparent 65%, #f3d49b 65%, #f3d49b 95%, transparent 95%);
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.stat-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    min-height: 132px;
+    padding: 16px 6px;
+    border: 1px solid #a18a6a55;
+    border-radius: 2px;
+    box-shadow: var(--shadow);
+    transform: rotate(-2deg);
+}
+
+.stat-card:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: -7px;
+    left: 35%;
+    width: 30%;
+    height: 15px;
+    background: #fffcdfb8;
+    transform: rotate(-6deg);
+    pointer-events: none;
+}
+
+.stat-card strong {
+    font-family: Georgia, serif;
+    font-size: 2.1rem;
+    line-height: 1;
+}
+
+.stat-card .stat-icon {
+    font-size: 1.55rem;
+    line-height: 1;
+    color: #805846;
+}
+
+.stat-total { background: var(--cream); }
+.stat-favorites { background: var(--yellow); }
+.stat-friends { background: var(--pink); }
+.stat-family { background: var(--green); }
+.stat-college { background: var(--lavender); }
+.stat-work { background: var(--blue); }
+
+.contacts-controls {
+    position: relative;
+    display: grid;
+    gap: 22px;
+    margin: 25px 0;
+    padding: 25px;
+    background: #fffaf0;
+    border: 1px solid #d0bba1;
+    box-shadow: var(--shadow);
+}
+
+.contacts-controls::after {
+    content: '✿';
+    position: absolute;
+    top: -25px;
+    right: -13px;
+    font-size: 51px;
+    line-height: 1;
+    color: #d5a449;
+    -webkit-text-stroke: 3px #fffdf8;
+    filter: drop-shadow(2px 2px 0 #805d4525);
+    transform: rotate(18deg);
+    pointer-events: none;
+}
+
+.search-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 8px;
+}
+
+.search-section label {
+    grid-column: 1 / -1;
+}
+
+.search-section input {
+    background: #fffdf8;
+}
+
+.category-tabs, .display-controls, .view-section, .card-actions, .profile-actions, .form-actions, .confirmation-actions, .avatar-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+}
+
+.category-tab {
+    background: #f0e3d0;
+}
+
+.category-tab:nth-child(2):not(.active) { background: var(--yellow); }
+.category-tab:nth-child(3):not(.active) { background: var(--pink); }
+.category-tab:nth-child(4):not(.active) { background: var(--green); }
+.category-tab:nth-child(5):not(.active) { background: var(--lavender); }
+.category-tab:nth-child(6):not(.active) { background: var(--blue); }
+.category-tab:nth-child(7):not(.active) { background: var(--peach); }
+
+.display-controls {
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.sort-section {
+    display: grid;
+    gap: 7px;
+}
+
+.view-section > span {
+    width: 100%;
+}
+
+.reset-filters-button {
+    background: #f2d5d9;
+}
+
+.results-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 20px 0;
+    font-size: .9rem;
+}
+
+.current-category, .contact-category, .profile-category {
+    display: inline-block;
+    width: fit-content;
+    padding: 4px 10px;
+    border: 1px dashed #ad8f71;
+    background: #fff9eabf;
+    color: #6d503e;
+    font-family: var(--handwriting);
+    font-size: .75rem;
+    line-height: 1.5;
+}
+
+/* Personalized contact cards */
+.color-cream { --card-paper: var(--cream); }
+.color-pink { --card-paper: var(--pink); }
+.color-lavender { --card-paper: var(--lavender); }
+.color-green { --card-paper: var(--green); }
+.color-blue { --card-paper: var(--blue); }
+.color-yellow { --card-paper: var(--yellow); }
+.color-peach { --card-paper: var(--peach); }
+
+.contacts-list.view-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+    gap: 26px 22px;
+}
+
+.contact-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid #c9b69b;
+    background: var(--card-paper, var(--cream));
+    box-shadow: var(--shadow);
+}
+
+.contact-card::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: -9px;
+    left: 32%;
+    width: 36%;
+    height: 20px;
+    background: repeating-linear-gradient(45deg, #fff9dec4 0 6px, #d8bb8e9c 6px 12px);
+    transform: rotate(-4deg);
+    pointer-events: none;
+}
+
+.view-cards .contact-card:nth-child(3n + 1) { transform: rotate(-1deg); }
+.view-cards .contact-card:nth-child(3n + 2) { transform: rotate(1deg); }
+
+.contact-photo-link {
+    display: block;
+    align-self: center;
+    width: min(100%, 210px);
+    transition: transform .18s ease;
+}
+
+.contact-photo-link:hover {
+    transform: rotate(-2deg) scale(1.025);
+}
+
+.contact-photo, .profile-avatar {
+    display: block;
+    padding: 7px 7px 22px;
+    background: #fffef9;
+    border: 1px solid #d3c6b4;
+    box-shadow: 2px 4px 5px #67452c26;
+}
+
+.avatar-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center;
+    background: #e8d9c5;
+}
+
+.contact-initials, .profile-initials {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 3 / 4;
+    color: #765746;
+    background: var(--card-paper, var(--cream));
+    font-family: Georgia, serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+}
+
+.card-favorite {
+    position: absolute;
+    z-index: 2;
+    top: 9px;
+    right: 9px;
+    width: 41px;
+    height: 41px;
+    padding: 0;
+    border: 2px solid #fffdf8;
+    border-radius: 50%;
+    background: #fff8e7;
+    color: #8e6c3b;
+    font-size: 1.65rem;
+    box-shadow: 2px 3px 0 #6e4d3025;
+}
+
+.card-favorite.selected {
+    background: #f5d273;
+    color: #694b21;
+}
+
+.contact-card-information {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    gap: 6px;
+    text-align: center;
+}
+
+.contact-card-information h3 {
+    font-size: 1.35rem;
+    overflow-wrap: anywhere;
+}
+
+.contact-card-information h3 a:hover {
+    text-decoration: underline;
+    text-decoration-color: #a75a80;
+    text-underline-offset: 3px;
+}
+
+.contact-nickname, .profile-nickname {
+    font-family: var(--handwriting);
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+.contact-email, .contact-phone, .contact-birthday {
+    font-size: .83rem;
+    color: #654c3d;
+}
+
+.card-actions {
+    justify-content: center;
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+.view-contact-link, .quick-edit-link {
+    padding: 7px 10px;
+    font-size: .75rem;
+}
+
+.quick-edit-link {
+    background: #fff9e8a8;
+}
+
+.contacts-list.view-list {
+    display: grid;
+    gap: 16px;
+}
+
+.view-list .contact-card {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    align-items: center;
+    padding: 14px 60px 14px 14px;
+}
+
+.view-list .contact-photo-link {
+    width: 84px;
+}
+
+.view-list .contact-photo {
+    padding: 4px 4px 12px;
+}
+
+.view-list .avatar-image, .view-list .contact-initials {
+    aspect-ratio: 1 / 1;
+}
+
+.view-list .contact-initials {
+    font-size: 1.5rem;
+}
+
+.view-list .contact-card-information {
+    align-items: flex-start;
+    text-align: left;
+}
+
+.view-list .card-actions {
+    justify-content: flex-start;
+    margin-top: 0;
+    padding-top: 4px;
+}
+
+.contacts-bottom-note {
+    margin-top: 34px;
+    color: #8e6b55;
+    text-align: center;
+    font-family: var(--handwriting);
+}
+
+.contacts-bottom-note span {
+    color: #a76581;
+    font-size: 1.5rem;
+}
+
+.empty-state, .loading-message {
+    margin: 24px auto;
+    padding: 25px;
+    background: #fffaf0;
+    border: 1px dashed #b69b80;
+    text-align: center;
+}
+
+.empty-state h3, .empty-state p, .empty-state button, .empty-state a {
+    margin: 7px;
+}
+
+.empty-state a {
+    display: inline-block;
+    text-decoration: underline;
+}
+
+.empty-icon {
+    color: #ad6781;
+    font-size: 2.5rem;
+}
+
+/* Contact detail page */
+.contact-details-page, .add-contact-page, .edit-contact-page {
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.contact-profile {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 20px;
+    padding: 30px;
+    background: var(--card-paper, var(--cream));
+    border: 1px solid #c8b293;
+    box-shadow: var(--shadow);
+}
+
+.profile-label, .profile-note, .profile-actions, .profile-personalization, .delete-confirmation {
+    grid-column: 1 / -1;
+}
+
+.profile-favorite {
+    grid-column: 1 / -1;
+    justify-self: end;
+    padding: 9px 15px;
+    border: 3px double #a46b42;
+    color: #80542f;
+    background: #f6e1a5;
+    font-family: var(--handwriting);
+    font-weight: bold;
+    transform: rotate(4deg);
+}
+
+.profile-polaroid {
+    position: relative;
+    grid-row: span 2;
+    display: grid;
+    justify-items: center;
+    align-self: start;
+    gap: 8px;
+    max-width: 360px;
+    width: 100%;
+    margin: 12px auto;
+    padding: 15px 15px 23px;
+    background: #fffdf8;
+    border: 1px solid #cbbba6;
+    box-shadow: var(--shadow);
+    transform: rotate(-2deg);
+}
+
+.profile-polaroid::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 28%;
+    width: 44%;
+    height: 23px;
+    background: repeating-linear-gradient(45deg, #d5a4b8bd 0 7px, #f0cadaae 7px 14px);
+    transform: rotate(4deg);
+    pointer-events: none;
+}
+
+.profile-polaroid::after {
+    content: '★';
+    position: absolute;
+    right: -20px;
+    bottom: 12px;
+    color: #e4ba54;
+    font-size: 46px;
+    line-height: 1;
+    -webkit-text-stroke: 3px #fffdf8;
+    filter: drop-shadow(2px 2px 0 #79533925);
+    transform: rotate(12deg);
+    pointer-events: none;
+}
+
+.profile-polaroid .profile-avatar {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+}
+
+.profile-polaroid h2 {
+    margin-top: 5px;
+    text-align: center;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    overflow-wrap: anywhere;
+}
+
+.profile-information, .profile-memories, .profile-personalization {
+    min-width: 0;
+    display: grid;
+    gap: 13px;
+    padding: 20px;
+    background: #fffdf5;
+    border: 1px solid #ccb79a;
+    box-shadow: var(--shadow);
+}
+
+.profile-information h3, .profile-memories h3, .profile-personalization h3, .form-section h3 {
+    width: fit-content;
+    font-size: 1.25rem;
+    background: linear-gradient(transparent 65%, #f3dba1 65%, #f3dba1 95%, transparent 95%);
+}
+
+.profile-field h4, .birthday-card h4, .profile-notes h4 {
+    font-size: .82rem;
+    color: #765c4b;
+    margin-bottom: 3px;
+}
+
+.profile-field p {
+    font-size: .98rem;
+}
+
+.profile-memories {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+}
+
+.profile-memories h3 {
+    grid-column: 1 / -1;
+}
+
+.birthday-card, .profile-notes {
+    padding: 20px;
+    background: var(--lavender);
+    box-shadow: var(--shadow);
+}
+
+.birthday-icon {
+    display: block;
+    font-size: 2rem;
+    color: #a56b8e;
+}
+
+.profile-notes {
+    position: relative;
+    background: repeating-linear-gradient(#f8e5a8 0, #f8e5a8 25px, #d2b87b65 25px, #d2b87b65 26px);
+}
+
+.profile-notes p {
+    white-space: pre-wrap;
+    font-family: var(--handwriting);
+    font-size: .9rem;
+    line-height: 26px;
+}
+
+.profile-personalization {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.profile-personalization h3 {
+    grid-column: 1 / -1;
+}
+
+.color-preview {
+    display: inline-block;
+    padding: 6px 12px;
+    background: var(--card-paper, var(--cream));
+    border: 1px solid #a99178;
+    text-transform: capitalize;
+}
+
+.profile-actions, .confirmation-actions {
+    justify-content: center;
+}
+
+.delete-contact-button, .delete-confirmation button:first-child {
+    background: #f0c6c8;
+    border-color: #bd8589;
+    color: #743d42;
+}
+
+.delete-confirmation {
+    display: grid;
+    gap: 12px;
+    text-align: center;
+    padding: 22px;
+    background: #fff3ec;
+    border: 2px dashed #b8797a;
+}
+
+.profile-note, .form-note {
+    color: var(--muted);
+    text-align: center;
+    font-family: var(--handwriting);
+    font-size: .9rem;
+}
+
+/* Add and edit contact forms */
+.contact-form-card {
+    position: relative;
+    display: grid;
+    gap: 17px;
+    padding: 30px;
+    background: #fffaf0;
+    border: 1px solid #cbb79d;
+    box-shadow: var(--shadow);
+}
+
+.contact-form-card > h2 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.contact-form-card > p {
+    color: var(--muted);
+    font-family: var(--handwriting);
+}
+
+.contact-form {
+    display: grid;
+    gap: 22px;
+}
+
+.form-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+    padding: 22px;
+    border: 1px solid #cdbb9e;
+    background: #f6ead6;
+    box-shadow: 2px 3px 0 #a17d5714;
+}
+
+.form-section:nth-of-type(2) { background: #f4e3e7; }
+.form-section:nth-of-type(3) { background: #e8edda; }
+.form-section:nth-of-type(4) { background: #f0e5f3; }
+.form-section:nth-of-type(5) { background: #f5e7cb; }
+
+.form-section h3 {
+    grid-column: 1 / -1;
+}
+
+.form-field {
+    display: grid;
+    min-width: 0;
+    gap: 7px;
+}
+
+.form-section .form-field:has(textarea), .form-section .form-field:has(.color-options), .favorite-field {
+    grid-column: 1 / -1;
+}
+
+.color-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.color-option {
+    background: var(--card-paper, var(--cream));
+    text-transform: capitalize;
+    min-width: 76px;
+}
+
+.color-option.selected, .favorite-toggle.selected {
+    border: 2px solid #8e5877;
+    box-shadow: 0 0 0 2px #fffaf0;
+}
+
+.favorite-toggle.selected {
+    background: #f6dfa1;
+    color: #795323;
+}
+
+.form-actions {
+    justify-content: flex-end;
+}
+
+.required-note {
+    font-size: .8rem;
+    color: var(--muted);
+}
+
+/* Avatar album: portrait Polaroids */
+.avatar-picker {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    padding: 24px;
+    background: #f0e2ce;
+    background-image: linear-gradient(#ac95751a 1px, transparent 1px), linear-gradient(90deg, #ac95751a 1px, transparent 1px);
+    background-size: 18px 18px;
+    border: 1px dashed #b3987c;
+    text-align: center;
+}
+
+.avatar-picker h3 {
+    font-size: 1.45rem;
+}
+
+.avatar-picker > p, .avatar-gallery > p {
+    color: var(--muted);
+    font-family: var(--handwriting);
+    font-size: .85rem;
+}
+
+.avatar-preview {
+    position: relative;
+    width: 140px;
+    padding: 7px 7px 25px;
+    background: #fffefb;
+    border: 1px solid #ccbaa2;
+    box-shadow: var(--shadow);
+    transform: rotate(-3deg);
+}
+
+.avatar-preview::after {
+    content: '♡';
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    right: 0;
+    color: #a75a80;
+    font-family: var(--handwriting);
+}
+
+.avatar-placeholder {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 3 / 4;
+    padding: 10px;
+    background: #e8d8c3;
+    color: #745c4c;
+    font-size: .8rem;
+}
+
+.avatar-gallery {
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    gap: 14px;
+    padding: 18px;
+    background: #f9f0e1;
+    border: 1px solid #c6ad90;
+    box-shadow: var(--shadow);
+}
+
+.avatar-gallery h4 {
+    font-family: Georgia, serif;
+    font-size: 1.35rem;
+}
+
+.avatar-filters {
+    justify-content: center;
+}
+
+.avatar-count {
+    font-size: .8rem;
+}
+
+.avatar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    align-items: start;
+    gap: 14px;
+    width: 100%;
+    max-height: 560px;
+    overflow-y: auto;
+    padding: 12px 10px 20px;
+    background: #e9d8c04d;
+    border: 1px solid #d3bea4;
+    scrollbar-color: #b38c70 #eee0cb;
+    scrollbar-width: thin;
+}
+
+.avatar-option {
+    position: relative;
+    display: block;
+    min-width: 0;
+    width: 100%;
+    padding: 6px 6px 25px;
+    background: #fffefb;
+    border: 1px solid #cdbda8;
+    border-radius: 1px;
+    box-shadow: 2px 4px 4px #65472d24;
+    transform: rotate(-1.5deg);
+}
+
+.avatar-option:nth-child(even) {
+    transform: rotate(1.5deg);
+}
+
+.avatar-option::after {
+    content: '♡';
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    right: 0;
+    color: #96775e;
+    font-family: var(--handwriting);
+    line-height: 1;
+}
+
+.avatar-option:not(:disabled):hover {
+    z-index: 1;
+    background: #fffefb;
+    transform: translateY(-3px) rotate(0deg);
+    box-shadow: 0 5px 9px #65472d45;
+    border-color: #a86d88;
+}
+
+.avatar-option.selected {
+    border-color: #a75a80;
+    box-shadow: 0 0 0 2px #a75a80, 2px 4px 5px #65472d30;
     transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.avatar-option.selected::after {
+    content: none;
 }
 
-.card {
-  padding: 2em;
+.avatar-option .avatar-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center;
 }
 
-.read-the-docs {
-  color: #888;
+.selected-label {
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    right: 0;
+    color: #85445f;
+    font-size: .68rem;
+    line-height: 1;
+    text-align: center;
+}
+
+.initials-button {
+    justify-self: center;
+    background: #f2d4dd;
+}
+
+/* Responsive notebook */
+@media (max-width: 950px) {
+    .notebook {
+        padding: 25px 25px 20px;
+    }
+
+    .statistics-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .display-controls {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 650px) {
+    .notebook {
+        min-height: calc(100vh - 16px);
+        border-width: 9px;
+        border-radius: 6px;
+        padding: 20px 13px;
+    }
+
+    .notebook-header {
+        max-width: 92%;
+        margin-bottom: 30px;
+        padding: 22px 16px 18px;
+    }
+
+    .notebook-header::after {
+        right: -13px;
+        bottom: -13px;
+        font-size: 35px;
+    }
+
+    .contacts-heading {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contacts-heading .add-contact-button {
+        grid-column: 1;
+        grid-row: auto;
+        justify-self: start;
+        margin-top: 6px;
+    }
+
+    .statistics-grid {
+        gap: 10px;
+    }
+
+    .stat-card {
+        min-height: 103px;
+        padding: 12px 4px;
+        font-size: .72rem;
+    }
+
+    .stat-card strong {
+        font-size: 1.65rem;
+    }
+
+    .contacts-controls, .contact-profile, .contact-form-card, .form-section, .avatar-picker {
+        padding: 15px;
+    }
+
+    .contacts-controls::after {
+        right: -8px;
+        font-size: 36px;
+        top: -17px;
+    }
+
+    .contacts-list.view-cards {
+        grid-template-columns: repeat(auto-fit, minmax(142px, 1fr));
+        gap: 19px 11px;
+    }
+
+    .view-cards .contact-card {
+        padding: 10px;
+    }
+
+    .contact-card-information h3 {
+        font-size: 1.1rem;
+    }
+
+    .contact-email, .contact-phone, .contact-birthday {
+        font-size: .75rem;
+    }
+
+    .contact-profile, .profile-memories, .profile-personalization, .form-section {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .profile-polaroid {
+        grid-row: auto;
+        max-width: 270px;
+    }
+
+    .avatar-gallery {
+        padding: 9px;
+    }
+
+    .avatar-grid {
+        grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+        max-height: 430px;
+        gap: 9px;
+        padding: 9px 6px 13px;
+    }
+
+    .avatar-option {
+        padding: 4px 4px 20px;
+    }
+
+    .form-actions {
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+    }
+}
+
+/* MAXIMALIST SCRAPBOOK DECORATIONS */
+
+/* Aged paper and colorful confetti */
+
+.notebook {
+    background-image:
+        radial-gradient(ellipse at 12% 18%, #b68b5030, transparent 22%),
+        radial-gradient(ellipse at 88% 76%, #b68b5026, transparent 25%),
+        radial-gradient(ellipse at 65% 38%, #dfa0b320, transparent 20%),
+        radial-gradient(ellipse at 23% 85%, #9eaf8025, transparent 20%),
+        radial-gradient(circle at 24px 38px, #d98ba5aa 0 4px, transparent 5px),
+        radial-gradient(circle at 157px 94px, #d4ac55aa 0 3px, transparent 4px),
+        radial-gradient(circle at 83px 183px, #a4b981aa 0 4px, transparent 5px),
+        radial-gradient(circle at 205px 235px, #a18ac5aa 0 5px, transparent 6px),
+        radial-gradient(circle at 291px 53px, #80b7ceaa 0 3px, transparent 4px),
+        linear-gradient(#a9937621 1px, transparent 1px),
+        linear-gradient(90deg, #a9937621 1px, transparent 1px);
+
+    background-size:
+        780px 650px,
+        920px 800px,
+        650px 720px,
+        840px 630px,
+        340px 290px,
+        340px 290px,
+        340px 290px,
+        340px 290px,
+        340px 290px,
+        23px 23px,
+        23px 23px;
+}
+
+/* Handwritten main titles */
+
+.notebook-header h1,
+.contacts-heading h2,
+.contact-form-card > h2 {
+    font-family: var(--handwriting);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+/* Large flower sticker */
+
+.notebook-header h1::before {
+    content: '✿';
+    position: absolute;
+    top: -24px;
+    left: -25px;
+    font-size: 74px;
+    line-height: 1;
+    color: #e5b64f;
+    -webkit-text-stroke: 5px #fffdf8;
+    filter: drop-shadow(3px 4px 2px #67452c30);
+    transform: rotate(-18deg);
+    pointer-events: none;
+}
+
+/* Little lavender star */
+
+.notebook-header p::after {
+    content: '★';
+    position: absolute;
+    bottom: -22px;
+    left: -18px;
+    font-size: 48px;
+    line-height: 1;
+    color: #ad94cb;
+    -webkit-text-stroke: 4px #fffdf8;
+    filter: drop-shadow(2px 3px 2px #67452c30);
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+
+/* Hand-drawn decorations near headings */
+
+.contacts-heading .section-label::after {
+    content: ' ♡ ✧';
+    color: #ac6386;
+    font-size: 1.2rem;
+    letter-spacing: 5px;
+}
+
+.notebook-statistics h3::after {
+    content: ' ✦ ✧';
+    color: #b68a4b;
+    font-family: var(--handwriting);
+    margin-left: 12px;
+}
+
+.category-section h3::after {
+    content: ' ♡';
+    color: #bd7496;
+    font-family: var(--handwriting);
+    margin-left: 12px;
+}
+
+/* Colorful washi tapes */
+
+.contact-card:nth-child(6n + 1)::before {
+    background: repeating-linear-gradient(
+        45deg,
+        #e6a6bdbb 0 7px,
+        #f5d2ddcc 7px 14px
+    );
+}
+
+.contact-card:nth-child(6n + 2)::before {
+    background: repeating-linear-gradient(
+        45deg,
+        #afc18dbb 0 7px,
+        #dfebc9cc 7px 14px
+    );
+}
+
+.contact-card:nth-child(6n + 3)::before {
+    background: repeating-linear-gradient(
+        45deg,
+        #aa96cabb 0 7px,
+        #e3d7f2cc 7px 14px
+    );
+}
+
+.contact-card:nth-child(6n + 4)::before {
+    background: repeating-linear-gradient(
+        45deg,
+        #86b8cebb 0 7px,
+        #d3eaf3cc 7px 14px
+    );
+}
+
+.contact-card:nth-child(6n + 5)::before {
+    background: repeating-linear-gradient(
+        45deg,
+        #e7c16abb 0 7px,
+        #f8e8b8cc 7px 14px
+    );
+}
+
+.contact-card:nth-child(6n + 6)::before {
+    background: repeating-linear-gradient(
+        45deg,
+        #dda68bbb 0 7px,
+        #f7d6c2cc 7px 14px
+    );
+}
+
+/* Stickers on contact cards */
+
+.contact-card::after {
+    content: '✿';
+    position: absolute;
+    top: -14px;
+    left: -8px;
+    font-size: 43px;
+    line-height: 1;
+    color: #cf8ba7;
+    -webkit-text-stroke: 3px #fffdf8;
+    filter: drop-shadow(2px 3px 1px #67452c30);
+    transform: rotate(-15deg);
+    pointer-events: none;
+}
+
+.contact-card:nth-child(4n + 2)::after {
+    content: '★';
+    color: #e5b94e;
+    transform: rotate(12deg);
+}
+
+.contact-card:nth-child(4n + 3)::after {
+    content: '♥';
+    color: #a28bc4;
+    transform: rotate(-15deg);
+}
+
+.contact-card:nth-child(4n + 4)::after {
+    content: '✿';
+    color: #91ad73;
+    transform: rotate(15deg);
+}
+
+/* Small ink stamp on the forms */
+
+.contact-form-card::after {
+    content: 'MADE WITH LOVE';
+    position: absolute;
+    top: 20px;
+    right: 18px;
+    padding: 8px 12px;
+    border: 3px double #ad7893;
+    color: #ad7893;
+    font-size: 0.65rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transform: rotate(9deg);
+    opacity: 0.75;
+    pointer-events: none;
+}
+
+/* Keep filtered Polaroids compact */
+
+.contacts-list.view-cards {
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 650px) {
+    .notebook-header h1::before {
+        font-size: 42px;
+        top: -17px;
+        left: -12px;
+        -webkit-text-stroke: 3px #fffdf8;
+    }
+
+    .notebook-header p::after {
+        font-size: 30px;
+        left: -9px;
+    }
+
+    .contact-card::after {
+        font-size: 29px;
+        top: -10px;
+        left: -5px;
+    }
+
+    .contact-form-card::after {
+        display: none;
+    }
+
+    .contacts-list.view-cards {
+        grid-template-columns: repeat(auto-fill, minmax(142px, 1fr));
+    }
+}
+
+/* Watercolor stains, paper grain, confetti and ink rings */
+.notebook {
+    isolation: isolate;
+    background-image:
+        radial-gradient(ellipse at 18% 24%, #c49c6926 0%, #c49c6911 21%, transparent 57%),
+        radial-gradient(ellipse at 77% 66%, #c49c6922 0%, #c49c690b 24%, transparent 55%),
+        radial-gradient(ellipse at 66% 31%, #dfa0b326 0%, #dfa0b30b 25%, transparent 52%),
+        radial-gradient(ellipse at 24% 82%, #9eaf8025 0%, #9eaf8009 28%, transparent 56%),
+        radial-gradient(ellipse at 34% 65%, #a18ac51a 0%, transparent 43%),
+        radial-gradient(circle at 24px 38px, #d98ba5aa 0 4px, transparent 5px),
+        radial-gradient(circle at 157px 94px, #d4ac55aa 0 3px, transparent 4px),
+        radial-gradient(circle at 83px 183px, #a4b981aa 0 4px, transparent 5px),
+        radial-gradient(circle at 205px 235px, #a18ac5aa 0 5px, transparent 6px),
+        radial-gradient(circle at 291px 53px, #80b7ceaa 0 3px, transparent 4px),
+        radial-gradient(circle at 62px 95px, transparent 0 16px, #a8797b48 17px 18px, transparent 19px),
+        radial-gradient(circle at 260px 179px, transparent 0 27px, #829d7a3b 28px 29px, transparent 30px),
+        radial-gradient(circle at 14px 0, transparent 0 12px, #a28bb950 13px 14px, transparent 15px),
+        repeating-linear-gradient(115deg, #866b4e08 0 1px, transparent 1px 6px),
+        linear-gradient(#a9937621 1px, transparent 1px),
+        linear-gradient(90deg, #a9937621 1px, transparent 1px);
+    background-size:
+        780px 650px,
+        920px 800px,
+        650px 720px,
+        840px 630px,
+        960px 850px,
+        340px 290px,
+        340px 290px,
+        340px 290px,
+        340px 290px,
+        340px 290px,
+        410px 360px,
+        530px 470px,
+        290px 410px,
+        auto,
+        23px 23px,
+        23px 23px;
+}
+
+/* Dashed and dotted doodles on the notebook paper */
+.notebook::before,
+.notebook::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.notebook::before {
+    top: 38px;
+    left: 12px;
+    width: 145px;
+    height: 112px;
+    border: 2px dashed #b3798d70;
+    border-right-color: transparent;
+    border-radius: 48% 52% 45% 55%;
+    transform: rotate(-23deg);
+}
+
+.notebook::after {
+    right: 18px;
+    bottom: 45px;
+    width: 125px;
+    height: 125px;
+    border: 3px dotted #8b9f7a88;
+    border-left-color: transparent;
+    border-radius: 50%;
+    transform: rotate(25deg);
+}
+
+/* Small notebook tabs: decorative, not navigation */
+.notebook-content {
+    position: relative;
+}
+
+.notebook-content::before {
+    content: '';
+    position: absolute;
+    top: 68px;
+    right: -30px;
+    width: 20px;
+    height: 48px;
+    background: #e7aabd;
+    border-radius: 0 5px 5px 0;
+    box-shadow:
+        0 59px 0 #ecd18b,
+        0 118px 0 #b4c995,
+        0 177px 0 #b8a4d8,
+        0 236px 0 #96c3d4,
+        0 295px 0 #e7b298;
+    pointer-events: none;
+}
+
+/* A hand-drawn arrow and a tiny ink stamp by the dashboard */
+.contacts-heading {
+    position: relative;
+}
+
+.contacts-heading .add-contact-button::before {
+    content: '✧';
+    font-size: 1.1em;
+    color: #657d4e;
+}
+
+.notebook-statistics h3 {
+    position: relative;
+}
+
+.notebook-statistics h3::before {
+    content: '↝';
+    position: absolute;
+    left: 100%;
+    top: -8px;
+    margin-left: 65px;
+    font-family: var(--handwriting);
+    font-size: 2.3rem;
+    color: #a878985e;
+    transform: rotate(12deg);
+    pointer-events: none;
+}
+
+/* Handwritten heading accents without replacing the title tape */
+.notebook-statistics h3,
+.category-section h3,
+.contact-card-information h3,
+.profile-polaroid h2,
+.profile-information h3,
+.profile-memories h3,
+.profile-personalization h3,
+.form-section h3,
+.avatar-picker h3 {
+    font-family: var(--handwriting);
+}
+
+/* Mini stickers placed over the Polaroid frames */
+.contact-photo-link {
+    position: relative;
+}
+
+.contact-photo-link::after {
+    content: '♥';
+    position: absolute;
+    right: -8px;
+    bottom: -7px;
+    z-index: 1;
+    color: #d98ba5;
+    font-size: 36px;
+    font-family: Arial, sans-serif;
+    line-height: 1;
+    -webkit-text-stroke: 3px #fffdf8;
+    filter: drop-shadow(2px 3px 1px #67452c35);
+    transform: rotate(15deg);
+    pointer-events: none;
+}
+
+.contact-card:nth-child(4n + 2) .contact-photo-link::after {
+    content: '✿';
+    color: #91ad73;
+    transform: rotate(-10deg);
+}
+
+.contact-card:nth-child(4n + 3) .contact-photo-link::after {
+    content: '✦';
+    color: #dbac46;
+    transform: rotate(12deg);
+}
+
+.contact-card:nth-child(4n + 4) .contact-photo-link::after {
+    content: '☺';
+    color: #a38bc5;
+    transform: rotate(-12deg);
+}
+
+/* A real-looking little paper clip: two nested loops */
+.contact-photo-link::before,
+.profile-notes::before,
+.form-section::before {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    width: 13px;
+    height: 34px;
+    border: 2px solid #a68a63;
+    border-bottom-color: transparent;
+    border-radius: 10px;
+    box-shadow: inset 2px 0 0 #fff7dc, 1px 2px 1px #72594435;
+    transform: rotate(17deg);
+    pointer-events: none;
+}
+
+.contact-photo-link::before {
+    top: -9px;
+    left: 12px;
+}
+
+.contact-card:nth-child(even) .contact-photo-link::before {
+    border-color: #a57eaa;
+    border-bottom-color: transparent;
+    transform: rotate(-12deg);
+}
+
+/* Colored paper strips behind the little category labels */
+.contact-category,
+.profile-category {
+    box-shadow: 2px 2px 0 #bda17d44;
+    transform: rotate(-2deg);
+}
+
+.contact-card:nth-child(even) .contact-category {
+    transform: rotate(2deg);
+}
+
+/* Little ink stamps in the Polaroid captions */
+.view-cards .contact-card-information::after {
+    content: 'GOOD TO KNOW';
+    display: block;
+    align-self: flex-end;
+    margin: 5px 0 0;
+    padding: 4px 7px;
+    border: 2px double #aa7189;
+    color: #975e76;
+    font-family: var(--handwriting);
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    line-height: 1.2;
+    transform: rotate(-7deg);
+    opacity: .8;
+    pointer-events: none;
+}
+
+.view-cards .contact-card:nth-child(3n + 2) .contact-card-information::after {
+    content: '♡ HELLO';
+    color: #667e53;
+    border-color: #78915f;
+    border-radius: 40%;
+    transform: rotate(8deg);
+}
+
+.view-cards .contact-card:nth-child(3n + 3) .contact-card-information::after {
+    content: 'KEEP CLOSE';
+    color: #9a793d;
+    border-color: #ac894a;
+    transform: rotate(5deg);
+}
+
+/* Yellow sticky note, circular stamp and hand-drawn marks at the end */
+.contacts-bottom-note {
+    position: relative;
+    padding: 24px 0;
+    min-height: 120px;
+}
+
+.contacts-bottom-note::before {
+    content: 'Little things matter ♡';
+    position: absolute;
+    left: 12px;
+    top: 8px;
+    width: 130px;
+    padding: 16px 12px;
+    color: #755c39;
+    background: #f7e2a0;
+    border-top: 9px solid #e7cd7b80;
+    box-shadow: 2px 5px 6px #805d452e;
+    font-size: .85rem;
+    line-height: 1.5;
+    transform: rotate(-7deg);
+    pointer-events: none;
+}
+
+.contacts-bottom-note::after {
+    content: 'MEMORY ✦ CLUB';
+    position: absolute;
+    right: 14px;
+    top: 0;
+    width: 93px;
+    height: 93px;
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    border: 5px double #a96c88;
+    outline: 1px dashed #a96c88;
+    outline-offset: 3px;
+    border-radius: 50%;
+    color: #a96c88;
+    font-size: .72rem;
+    line-height: 1.25;
+    font-weight: bold;
+    transform: rotate(14deg);
+    opacity: .83;
+    pointer-events: none;
+}
+
+/* A triangular ink mark on the footer */
+.notebook-footer {
+    position: relative;
+}
+
+.notebook-footer::after {
+    content: '△';
+    position: absolute;
+    right: 10px;
+    bottom: 5px;
+    color: #788f65;
+    font-size: 70px;
+    line-height: 1;
+    transform: rotate(-14deg);
+    opacity: .65;
+    pointer-events: none;
+}
+
+/* Personal profile and form embellishments */
+.profile-avatar {
+    position: relative;
+}
+
+.profile-avatar::after {
+    content: '✿';
+    position: absolute;
+    top: -8px;
+    left: -10px;
+    color: #d88da8;
+    font-size: 49px;
+    line-height: 1;
+    -webkit-text-stroke: 3px #fffdf8;
+    filter: drop-shadow(2px 3px 1px #67452c35);
+    transform: rotate(-14deg);
+    pointer-events: none;
+}
+
+.profile-notes::before {
+    top: -10px;
+    right: 24px;
+}
+
+.profile-notes::after {
+    content: '♡';
+    display: block;
+    margin-top: 6px;
+    text-align: right;
+    color: #b88075;
+    font-size: 1.8rem;
+    font-family: var(--handwriting);
+    line-height: 1;
+    pointer-events: none;
+}
+
+.birthday-card {
+    position: relative;
+}
+
+.birthday-card::after {
+    content: '✧';
+    position: absolute;
+    top: 7px;
+    right: 12px;
+    color: #9f79bb;
+    font-size: 36px;
+    line-height: 1;
+    -webkit-text-stroke: 2px #fffdf8;
+    pointer-events: none;
+}
+
+.form-section {
+    position: relative;
+}
+
+.form-section::before {
+    top: -10px;
+    right: 22px;
+}
+
+.form-section:nth-of-type(even)::before {
+    border-color: #91a27d;
+    border-bottom-color: transparent;
+    transform: rotate(-12deg);
+}
+
+.form-section h3 {
+    padding-right: 15px;
+}
+
+/* A decorative star on the gallery, away from image controls */
+.avatar-picker h3::after {
+    content: ' ✦';
+    color: #ba9250;
+}
+
+/* More ink trails and a butterfly sticker */
+.contacts-controls::before {
+    content: '';
+    position: absolute;
+    top: -18px;
+    left: 25px;
+    width: 84px;
+    height: 32px;
+    border: 2px dashed #a78bb98c;
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+    border-radius: 50%;
+    transform: rotate(-13deg);
+    pointer-events: none;
+}
+
+.notebook-content::after {
+    content: '';
+    position: absolute;
+    left: -20px;
+    bottom: 12px;
+    width: 55px;
+    height: 70px;
+    border: 2px dotted #b9986280;
+    border-right-color: transparent;
+    border-radius: 50%;
+    transform: rotate(21deg);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.contact-card:nth-child(5n) .contact-photo-link::after {
+    content: '🦋';
+    -webkit-text-stroke: 0;
+    filter:
+        drop-shadow(2px 0 0 #fffdf8)
+        drop-shadow(-2px 0 0 #fffdf8)
+        drop-shadow(0 2px 0 #fffdf8)
+        drop-shadow(0 -2px 0 #fffdf8)
+        drop-shadow(2px 3px 1px #67452c35);
+}
+
+@media (min-width: 1100px) {
+    .contacts-heading::after {
+        content: '♡  · · ·  ↝';
+        position: absolute;
+        right: 260px;
+        bottom: 5px;
+        color: #ac63868c;
+        font-family: var(--handwriting);
+        font-size: 1.7rem;
+        transform: rotate(-9deg);
+        pointer-events: none;
+    }
+}
+
+/* Responsive details: keep stickers away from buttons and text */
+.view-list .contact-photo-link::after {
+    font-size: 21px;
+    -webkit-text-stroke: 2px #fffdf8;
+    right: -5px;
+    bottom: -5px;
+}
+
+.view-list .contact-photo-link::before {
+    width: 9px;
+    height: 22px;
+    left: 7px;
+    top: -6px;
+}
+
+@media (max-width: 950px) {
+    .notebook-content::before {
+        right: -22px;
+        width: 13px;
+    }
+}
+
+@media (max-width: 750px) {
+    .contacts-bottom-note::before,
+    .contacts-bottom-note::after {
+        position: static;
+        display: inline-grid;
+        vertical-align: middle;
+        margin: 8px 12px 16px;
+    }
+
+    .contacts-bottom-note::after {
+        margin-top: 16px;
+        width: 72px;
+        height: 72px;
+        font-size: .6rem;
+    }
+
+    .contacts-bottom-note::before {
+        width: 105px;
+        font-size: .72rem;
+        padding: 10px;
+    }
+
+    .notebook-statistics h3::before {
+        display: none;
+    }
+}
+
+@media (max-width: 650px) {
+    .notebook-content::before {
+        right: -11px;
+        width: 7px;
+        height: 35px;
+    }
+
+    .notebook::before,
+    .notebook::after {
+        width: 65px;
+        height: 65px;
+    }
+
+    .notebook-header h1::before {
+        left: -7px;
+    }
+
+    .contact-photo-link::after {
+        font-size: 25px;
+        -webkit-text-stroke: 2px #fffdf8;
+        right: -4px;
+        bottom: -4px;
+    }
+
+    .contact-photo-link::before,
+    .form-section::before {
+        width: 9px;
+        height: 23px;
+    }
+
+    .notebook-content::after,
+    .notebook-footer::after {
+        display: none;
+    }
+
+    .view-cards .contact-card-information::after {
+        font-size: .52rem;
+        letter-spacing: 0;
+    }
 }
