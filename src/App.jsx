@@ -4,6 +4,8 @@ import './App.css'
 function App() {
     return (
         <div className="notebook">
+            <div className="notebook-binding" aria-hidden="true"></div>
+
             <header className="notebook-header">
                 <h1>My Contact Book</h1>
                 <p>Little connections, big memories</p>

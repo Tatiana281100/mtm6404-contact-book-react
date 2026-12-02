@@ -1928,3 +1928,55 @@ button.active:not(:disabled):hover {
         letter-spacing: 0;
     }
 }
+
+/* NOTEBOOK SPIRAL BINDING */
+
+.notebook {
+    position: relative;
+    overflow: visible;
+}
+
+.notebook-binding {
+    position: absolute;
+    top: 34px;
+    bottom: 34px;
+    left: calc(50% - 50vw);
+    width: 56px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.notebook-binding::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    border-radius: 30px;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0 20px,
+            #8f8f8f 20px 23px,
+            #d9d9d9 23px 28px,
+            #8f8f8f 28px 31px,
+            transparent 31px 54px
+        );
+    opacity: 0.95;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
+}
+
+/* Smaller spiral binding for mobile */
+
+@media (max-width: 650px) {
+    .notebook-binding {
+        width: 10px;
+        top: 16px;
+        bottom: 16px;
+
+        background-size:
+            100% 26px,
+            100% 26px;
+    }
+}
